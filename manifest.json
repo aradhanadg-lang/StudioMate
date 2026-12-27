@@ -1,0 +1,8 @@
+{
+  "name": "StudioMate",
+  "short_name": "StudioMate",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2a6b",
+  "theme_color": "#1d4ed8"
+}

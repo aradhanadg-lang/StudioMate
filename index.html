@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudioMate</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="theme-blue">
+  <div id="bg-pixel-banner" class="bg-pixel-banner" aria-hidden="true">
+    StudioMate:<br />YOUR AI COMPANION
+  </div>
+  <div id="bg-dim-layer" class="bg-dim-layer" aria-hidden="true"></div>
+
+  <div id="onboarding" class="modal-overlay" hidden>
+    <div class="modal-card pixel-border">
+      <div class="brand-mini">StudioMate</div>
+      <div class="infinus-tag">DESIGNED BY INFINIUS</div>
+
+      <form id="step-email" class="onboard-step">
+        <h2>Step 1: Enter your email</h2>
+        <input id="email-input" type="email" placeholder="you@example.com" required />
+        <button type="submit" class="primary-btn">Next</button>
+      </form>
+
+      <form id="step-username" class="onboard-step" hidden>
+        <h2>Step 2: Choose a username</h2>
+        <input id="username-input" type="text" placeholder="e.g. Rishi" maxlength="24" required />
+        <button type="submit" class="primary-btn">Next</button>
+      </form>
+
+      <div id="step-fields" class="onboard-step" hidden>
+        <h2>Pick your fields</h2>
+        <p class="hint">You can pick 1, 2, or more fields right now. Next time you open the app, your active field stays pinned until you click <strong>CHANGE FIELDS</strong>.</p>
+        <div id="onboard-field-grid" class="field-chip-grid"></div>
+        <div class="row-actions">
+          <button id="save-fields-btn" type="button" class="primary-btn">Enter StudioMate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-overlay" hidden>
+    <div class="modal-card pixel-border">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button id="close-settings" type="button" class="icon-btn">Close</button>
+      </div>
+
+      <div class="setting-group">
+        <label for="theme-select">Background Pixel Color</label>
+        <select id="theme-select">
+          <option value="theme-blue">Blue Shades (Default)</option>
+          <option value="theme-orange">Orange Shades</option>
+          <option value="theme-green">Green Shades</option>
+          <option value="theme-purple">Purple Shades</option>
+          <option value="theme-slate">Slate / Mono</option>
+        </select>
+      </div>
+
+      <div class="setting-group inline">
+        <label for="toggle-sound">Sound Effects (clicks &amp; quiz chimes)</label>
+        <input id="toggle-sound" type="checkbox" checked />
+      </div>
+
+      <div class="setting-group inline">
+        <label for="toggle-voice">Voice Mode (verbal tutor replies)</label>
+        <input id="toggle-voice" type="checkbox" />
+      </div>
+
+      <div class="setting-group">
+        <label for="font-size-select">Message Text Size</label>
+        <select id="font-size-select">
+          <option value="14px">Compact (14px)</option>
+          <option value="15px" selected>Normal (15px)</option>
+          <option value="17px">Large (17px)</option>
+        </select>
+      </div>
+
+      <div class="setting-group inline">
+        <label for="quiz-toggle">Auto-start 10-Question Field Quiz</label>
+        <input id="quiz-toggle" type="checkbox" checked />
+      </div>
+
+      <div class="setting-group">
+        <label>Profile</label>
+        <div id="profile-summary" class="hint"></div>
+        <div class="row-actions">
+          <button id="change-fields-settings" type="button">CHANGE FIELDS</button>
+          <button id="clear-history-btn" type="button">Clear History</button>
+        </div>
+      </div>
+
+      <div class="credits-box">
+        <div class="credits-title">Credits</div>
+        <div><strong>RISHI GOHEL- DESIGNER AND BUILDER</strong></div>
+        <div class="infinus-tag">DESIGNED BY INFINIUS</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="companion-modal" class="modal-overlay" hidden>
+    <div class="modal-card pixel-border wide">
+      <div class="modal-head">
+        <h2>INTERACT WITH YOUR PERSONALIZED STUDYMATE</h2>
+        <button id="close-companion" type="button" class="icon-btn">Close</button>
+      </div>
+      <p class="hint">Pick one of 5 verbal companions to guide your quizzes and tutoring out loud.</p>
+      <div id="companion-grid" class="companion-grid"></div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="topbar pixel-border">
+      <div class="brand-wrap">
+        <span class="brand">StudioMate</span>
+        <span class="infinus-badge">DESIGNED BY INFINIUS</span>
+      </div>
+      <div class="top-actions">
+        <button id="open-companion" type="button">INTERACT WITH YOUR PERSONALIZED STUDYMATE</button>
+        <button id="open-settings" type="button">Settings</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel chat-panel pixel-border">
+        <div class="chat-header">
+          <div>
+            <strong id="active-field-label">Art &amp; Architectural Sketching</strong>
+            <span id="active-companion-label" class="sub-tag">Tutor: Kora</span>
+          </div>
+          <div class="chat-header-actions">
+            <button id="start-quiz-btn" type="button">10-Q Quiz</button>
+            <button id="speak-last-btn" type="button">Speak</button>
+            <button id="new-chat-btn" type="button">New Chat</button>
+          </div>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            Choose a field or click <strong>10-Q Quiz</strong> to start personalized tutoring.
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Answer the quiz or ask anything..."
+            required
+          />
+          <button id="send-btn" type="submit" class="primary-btn">Send</button>
+        </form>
+      </section>
+
+      <aside class="panel side-panel pixel-border">
+        <div class="side-tabs">
+          <button id="tab-history" type="button" class="tab-btn active">History</button>
+          <button id="tab-fields" type="button" class="tab-btn">Fields</button>
+        </div>
+
+        <div id="view-history" class="side-view">
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <div id="view-fields" class="side-view" hidden>
+          <div id="fields-header-note" class="hint"></div>
+          <div id="fields-list" class="fields-list"></div>
+          <button id="change-fields-btn" type="button" class="full-btn">CHANGE FIELDS</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
